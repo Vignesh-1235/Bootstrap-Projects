@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex box and alignment utilities</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/core@1.7.2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.7.2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script>var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+    <!--accodions-->
+    <h1>Accordion & collapse</h1>
+    <div class="accordion m-2">
+        <div class="accordion-item ">
+            <div class="accordion-header">
+                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#ans">
+                    <h2>What is Bootstrap?</h2>
+                </button>
+            </div>
+            <div class="accordion-collapse collapse " id="ans">
+                <!--instead of collapse if we gve "show" by default the ans will be expanded-->
+                <div class="accordion-body">
+                    Bootstrap is a CSS frame work used to create responsive websites!!
+                </div>
+            </div>
+            <div class="accordion-header">
+                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#ans2">
+                    <h2>What is CSS?</h2>
+                </button>
+            </div>
+            <div class="accordion-collapse collapse" id="ans2">
+                <div class="accordion-body">
+                    css is a styling language of the website.
+                </div>
+            </div>
+
+        </div>
+        <!--spinners and progress bars-->
+        <div class="d-flex justify-content-center p-5">
+            <div class="spinner-border"></div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:55%;">55%</div>
+        </div>
+        <!--toasts-->
+
+        <button class="btn btn-primary mt-5" onclick="showtoast()">Show Msg</button>
+        <div class="toast-container position-fixed top-0 end-0 p-3">
+            <div class="toast" id="toast">
+                <div class="toast-header ">
+                    <img src="https://picsum.photos/30" class="rounded-pill" alt="">
+                    <strong class="p-2 me-auto">Max</strong>
+                    <small>just now</small>
+                    <button class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">Hello Vick! How you doing? </div>
+            </div>
+        </div>
+        <!--carousel-->
+        <div id="control" class="carousel slide p-2 bg-secondary" data-bs-ride="carousel">
+            <div class="carousel-inner ">
+                <div class="carousel-item active">
+                    <div class="d-flex justify-content-center " data-bs-interval="2000">
+                        <img src="https://picsum.photos/200/200" alt="">
+                    </div>
+                </div>
+                <div class="carousel-item " data-bs-interval="2000">
+                    <div class="d-flex justify-content-center">
+                        <img src="https://picsum.photos/199/199" alt="">
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <div class="d-flex justify-content-center">
+                        <img src="https://picsum.photos/198/198" alt="">
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" data-bs-target="#control" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" data-bs-target="#control" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function showtoast() {
+            const toastEl = document.getElementById('toast');
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+    </script>
+</body>
+
+</html>
